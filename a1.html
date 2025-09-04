@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Code Editor</title>
+    <style>
+        #editor {
+            height: 500px;
+            width: 800px;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.15.0/ace.js"></script>
+</head>
+<body>
+    <h2>Code Editor with Syntax Highlighting</h2>
+    <div id="editor">print("Hello World")</div>
+
+    <script>
+        var editor = ace.edit("editor");
+        editor.setTheme("ace/theme/monokai");   // Theme
+        editor.session.setMode("ace/mode/python"); // Language mode
+        editor.setOptions({
+            fontSize: "14pt",
+            showLineNumbers: true,
+            showGutter: true,
+            highlightActiveLine: true
+        });
+
+        // Get code value
+        function getCode() {
+            alert(editor.getValue());
+        }
+    </script>
+
+    <button onclick="getCode()">Get Code</button>
+</body>
+</html>
